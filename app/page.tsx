@@ -39,7 +39,7 @@ const services = [
 const steps = [
   {
     number: "01",
-    title: "Diagnose",
+    title: "Audit",
     text: "Choose one important workflow, map how it really works and identify the highest-value improvement.",
     result: "A clear picture of the problem and a practical improvement plan.",
   },
@@ -51,7 +51,7 @@ const steps = [
   },
   {
     number: "03",
-    title: "Improve",
+    title: "Support",
     text: "Keep the system useful through monitoring, support and measured improvements.",
     result: "Reliable workflows that continue to work for the business.",
   },
@@ -59,25 +59,25 @@ const steps = [
 
 const offers = [
   {
-    title: "Workflow Audit",
-    price: "£2,500",
-    priceNote: "Fixed fee",
+    title: "Audit",
+    price: "£1,000",
+    priceNote: "Fixed price",
     label: "Understand the opportunity",
     description: "A focused review of one important process, typically delivered over 10 working days. We map the workflow, identify wasted time and risk, and provide a practical improvement plan and implementation proposal.",
     note: "A useful standalone deliverable. An audit is not required for every implementation.",
   },
   {
-    title: "AI Implementation",
-    price: "£3,000–£8,000",
-    priceNote: "Typical implementation range",
+    title: "Build",
+    price: "From £3,000",
+    priceNote: "Scoped and quoted individually",
     label: "Build a useful solution",
     description: "An AI tool, automated workflow or system integration designed around a clearly defined problem, with testing, documentation and handover.",
-    note: "An indicative range, not a minimum or fixed package. Each project is scoped and quoted individually.",
+    note: "Builds start at £3,000. Your final fixed quote depends on the agreed scope.",
   },
   {
-    title: "Ongoing Support",
+    title: "Support",
     price: "£200",
-    priceNote: "Per month",
+    priceNote: "Monthly retainer",
     label: "Keep things running",
     description: "Light-touch support and ongoing improvement for an agreed workflow or tool after launch, within a clearly defined monthly scope.",
     note: "Larger changes, new integrations and additional builds are quoted separately.",
@@ -170,7 +170,7 @@ export default function FirstLightPage() {
       <section id="how-it-works" className="scroll-mt-24 px-5 py-16 sm:px-6 md:py-20">
         <div className="mx-auto max-w-6xl">
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#BA7517]">Our approach</p>
-          <h2 className="mt-3 text-3xl font-semibold tracking-tight md:text-4xl">Diagnose first. Build second. Improve what works.</h2>
+          <h2 className="mt-3 text-3xl font-semibold tracking-tight md:text-4xl">Audit. Build. Support.</h2>
           <p className="mt-4 max-w-2xl leading-7 text-[#6B604D]">No AI for the sake of it. We start with the process and the business case, not a pre-selected tool.</p>
           <div className="mt-9 grid gap-4 md:grid-cols-3">
             {steps.map((step) => (
@@ -216,9 +216,9 @@ export default function FirstLightPage() {
       <section id="pricing" className="scroll-mt-24 px-5 py-16 sm:px-6 md:py-20">
         <div className="mx-auto max-w-6xl">
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#BA7517]">Simple pricing</p>
-          <h2 className="mt-3 text-3xl font-semibold tracking-tight md:text-4xl">Three clear ways to work together.</h2>
+          <h2 className="mt-3 text-3xl font-semibold tracking-tight md:text-4xl">Three clear offers: Audit, Build and Support.</h2>
           <p className="mt-4 max-w-3xl leading-7 text-[#6B604D]">
-            From understanding a slow process to building a useful AI tool or automation, choose the help you need. An audit isn't compulsory for every project. Implementation fees depend on scope, and you'll receive a clear quote before work begins. Prices exclude VAT where applicable.
+            From understanding a slow process to building a useful AI tool or automation, choose the help you need. An audit isn't compulsory for every project. Builds start at £3,000 and depend on scope, with a clear quote before work begins. Prices exclude VAT where applicable.
           </p>
           <div className="mt-9 grid gap-5 md:grid-cols-3">
             {offers.map((offer, i) => (
@@ -246,7 +246,7 @@ export default function FirstLightPage() {
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#D4AF37]">Start a conversation</p>
             <h2 className="mt-3 text-3xl font-semibold tracking-tight md:text-4xl">Have a workflow worth fixing?</h2>
             <p className="mt-5 leading-7 text-white/75">
-              Tell us what is taking up your time. We will review the problem and discuss whether an audit, an AI implementation or light-touch ongoing support makes sense.
+              Tell us what is taking up your time. We will review the problem and discuss whether an audit, a build or monthly support makes sense.
             </p>
             <p className="mt-5 text-sm leading-6 text-white/60">
               Choose an available appointment time directly, or use the form to explain your problem first.
