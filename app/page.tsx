@@ -68,11 +68,11 @@ const offers = [
   },
   {
     title: "Build",
-    price: "From £3,000",
+    price: "From £3,500",
     priceNote: "Scoped and quoted individually",
     label: "Build a useful solution",
     description: "An AI tool, automated workflow or system integration designed around a clearly defined problem, with testing, documentation and handover.",
-    note: "Builds start at £3,000. Your final fixed quote depends on the agreed scope.",
+    note: "Builds start at £3,500. Your final fixed quote depends on the agreed scope.",
   },
   {
     title: "Support",
@@ -218,7 +218,7 @@ export default function FirstLightPage() {
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#BA7517]">Simple pricing</p>
           <h2 className="mt-3 text-3xl font-semibold tracking-tight md:text-4xl">Three clear offers: Audit, Build and Support.</h2>
           <p className="mt-4 max-w-3xl leading-7 text-[#6B604D]">
-            From understanding a slow process to building a useful AI tool or automation, choose the help you need. An audit isn't compulsory for every project. Builds start at £3,000 and depend on scope, with a clear quote before work begins. Prices exclude VAT where applicable.
+            From understanding a slow process to building a useful AI tool or automation, choose the help you need. An audit isn't compulsory for every project. Builds start at £3,500 and depend on scope, with a clear quote before work begins.
           </p>
           <div className="mt-9 grid gap-5 md:grid-cols-3">
             {offers.map((offer, i) => (
