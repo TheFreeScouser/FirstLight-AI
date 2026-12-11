@@ -5,6 +5,7 @@ export const metadata: Metadata = {
   title: "Privacy Policy",
   description: "How FirstLight AI uses information submitted through this website and our booking links.",
   alternates: { canonical: "/privacy" },
+  openGraph: { title: "Privacy Policy | FirstLight AI", url: "/privacy", images: "/opengraph-image" },
 };
 
 const heading = "mt-9 text-xl font-semibold text-[#18140D]";

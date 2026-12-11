@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 
 const inter = Inter({
@@ -8,7 +9,7 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://firstlightai.co.uk"),
+  metadataBase: new URL("https://www.firstlightai.co.uk"),
   title: {
     default: "FirstLight AI | Practical AI Systems for Messy Workflows",
     template: "%s | FirstLight AI",
@@ -33,7 +34,7 @@ export const metadata: Metadata = {
     title: "FirstLight AI | Clean Process First. Useful AI Second.",
     description:
       "Practical AI systems for small teams with messy workflows. Simplify admin, improve data flow and apply useful AI only where it removes friction.",
-    url: "https://firstlightai.co.uk",
+    url: "https://www.firstlightai.co.uk",
     siteName: "FirstLight AI",
     locale: "en_GB",
     type: "website",
@@ -59,15 +60,27 @@ export const metadata: Metadata = {
 
 const organizationJsonLd = {
   "@context": "https://schema.org",
-  "@type": "Organization",
+  "@type": "ProfessionalService",
+  "@id": "https://www.firstlightai.co.uk/#organization",
   name: "FirstLight AI",
-  url: "https://firstlightai.co.uk",
+  url: "https://www.firstlightai.co.uk",
+  logo: "https://www.firstlightai.co.uk/logo.webp",
+  image: "https://www.firstlightai.co.uk/opengraph-image",
   email: "hello@firstlightai.co.uk",
   founder: {
     "@type": "Person",
     name: "Ryan Fleming",
   },
-  areaServed: "United Kingdom",
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Liverpool",
+    addressCountry: "GB",
+  },
+  areaServed: {
+    "@type": "Country",
+    name: "United Kingdom",
+  },
+  sameAs: ["https://www.linkedin.com/company/firstlightai/"],
   description:
     "FirstLight AI helps UK businesses simplify messy workflows, reduce repeated admin, improve data flow and build useful AI automation systems.",
 };
@@ -85,6 +98,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
         />
         {children}
+        <Analytics />
       </body>
     </html>
   );

@@ -5,8 +5,9 @@ export default function robots(): MetadataRoute.Robots {
     rules: {
       userAgent: "*",
       allow: "/",
+      disallow: ["/admin"],
     },
-    sitemap: "https://firstlightai.co.uk/sitemap.xml",
-    host: "https://firstlightai.co.uk",
+    sitemap: "https://www.firstlightai.co.uk/sitemap.xml",
+    host: "https://www.firstlightai.co.uk",
   };
 }

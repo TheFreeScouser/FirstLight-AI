@@ -1,4 +1,19 @@
+import type { Metadata } from "next";
 import BrandLogo from "../components/BrandLogo";
+
+export const metadata: Metadata = {
+  title: "The Beacon Framework: How We Deliver AI Projects",
+  description:
+    "The Beacon Framework is FirstLight AI's step-by-step delivery method, from first signal to launch, learning and scale, so every AI or automation build solves a real problem.",
+  alternates: { canonical: "/beacon-framework" },
+  openGraph: {
+    title: "The Beacon Framework | FirstLight AI",
+    description:
+      "FirstLight AI's step-by-step method for delivering AI and automation projects that solve real problems.",
+    url: "/beacon-framework",
+    images: "/opengraph-image",
+  },
+};
 
 export default function BeaconFrameworkPage() {
   const stages = [
@@ -73,7 +88,7 @@ export default function BeaconFrameworkPage() {
             <a href="/#work" className="hover:text-[#9a7624]">
               Work
             </a>
-            <a href="/#contact" className="hover:text-[#9a7624]">
+            <a href="/configurator" className="hover:text-[#9a7624]">
               Submit Brief
             </a>
           </nav>
