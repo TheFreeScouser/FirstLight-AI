@@ -79,7 +79,7 @@ export default function BeaconFrameworkPage() {
           </nav>
 
           <a
-            href="/#contact"
+            href="/configurator"
             className="rounded-full bg-[#18140d] px-5 py-2.5 text-sm font-medium text-white transition hover:bg-[#3a3022]"
           >
             Start a build
@@ -282,7 +282,7 @@ export default function BeaconFrameworkPage() {
           </p>
 
           <a
-            href="/#contact"
+            href="/configurator"
             className="mt-8 inline-flex rounded-2xl bg-[#BA7517] px-7 py-4 font-semibold text-white transition hover:bg-[#9f6112]"
           >
             Submit Beacon Brief
