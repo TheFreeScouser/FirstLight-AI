@@ -1,8 +1,0 @@
-node_modules
-dist
-src-tauri/target
-src-tauri/gen
-*.local
-test-output
-e2e/output
-*.tsbuildinfo
