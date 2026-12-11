@@ -296,3 +296,19 @@ describe("spreadsheet export safety", () => {
     expect(f.sheets[0].rows[0][1]).toMatchObject({ kind: "number", value: 12.5 });
   });
 });
+
+describe("last update dates", () => {
+  it("an older spreadsheet never moves a project's last update backwards", async () => {
+    const { db } = await demoDb();
+    const nova = db.get<{ id: string }>("SELECT id FROM projects WHERE reference = 'NOV-003'")!;
+    updateRecord(db, "project", nova.id, { lastUpdateAt: `${ANCHOR}T12:00:00.000Z` }, USER);
+    const file = await parseFile("Project tracker.xlsx", sampleWorkbook(ANCHOR));
+    const sheetIndex = file.sheets.findIndex((sh) => sh.name === "Projects");
+    const headerRow = guessHeaderRow(file.sheets[sheetIndex].rows, "project");
+    const headers = file.sheets[sheetIndex].rows[headerRow].map(cellText);
+    const mapping = suggestMapping("project", headers);
+    const plan = buildPlan(db, file, { recordType: "project", sheetIndex, headerRow, mapping, matchKey: "reference", overrides: {}, excluded: [], resolutions: {} }, "demo");
+    const row = plan.rows.find((r) => r.targetId === nova.id)!;
+    expect(row.diffs.find((d) => d.field === "lastUpdateAt")).toBeUndefined();
+  });
+});

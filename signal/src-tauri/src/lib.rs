@@ -304,6 +304,14 @@ pub fn run() {
             let root = app.path().app_local_data_dir()?;
             let store = Store::open(root)?;
             app.manage(AppState { store, picked: Mutex::new(HashMap::new()) });
+            // Apply the backdrop before the page loads so the window never flashes see-through.
+            #[cfg(windows)]
+            if let Some(window) = app.get_webview_window("main") {
+                use tauri::window::{Effect, EffectsBuilder};
+                if windows_supports_mica() {
+                    let _ = window.set_effects(EffectsBuilder::new().effect(Effect::Mica).build());
+                }
+            }
             Ok(())
         })
         .invoke_handler(tauri::generate_handler![

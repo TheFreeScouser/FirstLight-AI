@@ -256,6 +256,9 @@ export function buildPlan(db: Db, file: ParsedFile, s: ImportSettings, workspace
         const t = targets.find((x) => x.key === field);
         if (t?.type === "day-timestamp" && typeof cur === "string") cur = cur.slice(0, 10);
         if (cur === inc) continue;
+        // A "last update" date never moves backwards: an older spreadsheet must not make a
+        // project look less recently updated than it is in Signal.
+        if (field === "lastUpdateAt" && typeof cur === "string" && typeof inc === "string" && inc.slice(0, 10) < cur) continue;
         if (t?.type === "day-timestamp") inc = incoming;
         const manual = prov.get(field)?.origin === "manual";
         plan.diffs.push({ field, label: t?.label ?? field, current: cur, incoming: inc, manualEdit: manual, resolution: manual ? res[field] : "file" });

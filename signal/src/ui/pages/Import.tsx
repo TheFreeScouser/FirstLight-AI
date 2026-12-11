@@ -11,7 +11,7 @@ import { applyTemplate, confirmImport, deleteTemplate, listImports, listTemplate
 import { SAMPLE_CSV_NAME, SAMPLE_XLSX_NAME, sampleCsv, sampleWorkbook } from "../../import/sample";
 import { platform } from "../../platform";
 import { backupNow } from "../../storage/workspaces";
-import { fmtTimestamp } from "../../domain/dates";
+import { fmtDate, fmtTimestamp, isIsoDate } from "../../domain/dates";
 
 type Step = "file" | "configure" | "preview" | "done";
 
@@ -582,8 +582,13 @@ function FilterChip({ active, onClick, label, tone }: { active: boolean; onClick
   );
 }
 
-function fmtVal(v: unknown): string {
+/** Formats a stored value for the preview: UK dates, money from minor units, percentages. */
+function fmtVal(v: unknown, field?: string): string {
   if (v === null || v === undefined || v === "") return "blank";
+  if (typeof v === "string" && isIsoDate(v)) return fmtDate(v);
+  if (typeof v === "string" && /^\d{4}-\d{2}-\d{2}T/.test(v)) return fmtTimestamp(v);
+  if (typeof v === "number" && field && /Minor$/.test(field)) return (v / 100).toLocaleString("en-GB", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  if (typeof v === "number" && field === "completionPct") return `${v}%`;
   return String(v);
 }
 
@@ -598,7 +603,7 @@ function RowDetails({ r }: { r: RowPlan }) {
       ))}
       {r.diffs.slice(0, 4).map((d) => (
         <p key={d.field}>
-          {d.label}: {fmtVal(d.current)} → {fmtVal(d.incoming)}
+          {d.label}: {fmtVal(d.current, d.field)} → {fmtVal(d.incoming, d.field)}
           {d.manualEdit && <span className="text-bad"> (edited in Signal{d.resolution ? `; ${d.resolution === "file" ? "use file" : "keep Signal"}` : ""})</span>}
         </p>
       ))}
@@ -637,11 +642,11 @@ function RowEditor({
               <span className="w-36 font-medium">{d.label}</span>
               <label className="inline-flex items-center gap-1">
                 <input type="radio" name={`${r.rowIndex}-${d.field}`} checked={(resolutions[d.field] ?? d.resolution) === "signal"} onChange={() => onResolve(d.field, "signal")} />
-                Keep Signal: {fmtVal(d.current)}
+                Keep Signal: {fmtVal(d.current, d.field)}
               </label>
               <label className="inline-flex items-center gap-1">
                 <input type="radio" name={`${r.rowIndex}-${d.field}`} checked={(resolutions[d.field] ?? d.resolution) === "file"} onChange={() => onResolve(d.field, "file")} />
-                Use file: {fmtVal(d.incoming)}
+                Use file: {fmtVal(d.incoming, d.field)}
               </label>
             </fieldset>
           ))}
