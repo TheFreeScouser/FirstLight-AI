@@ -99,6 +99,7 @@ export default function FirstLightPage() {
             <a href="#services" className="hover:text-[#BA7517]">Services</a>
             <a href="#how-it-works" className="hover:text-[#BA7517]">How it works</a>
             <a href="#pricing" className="hover:text-[#BA7517]">Pricing</a>
+            <a href="/configurator" className="font-semibold text-[#BA7517] hover:text-[#18140D]">Build your brief</a>
           </nav>
           <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer" className="rounded-full bg-[#BA7517] px-4 py-2.5 text-center text-xs font-semibold text-white transition hover:bg-[#18140D] sm:px-5 sm:text-sm">
             Choose a time
@@ -120,7 +121,7 @@ export default function FirstLightPage() {
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer" className={buttonPrimary}>Choose a time to talk ↗</a>
-              <a href="#services" className={buttonSecondary}>See how we help</a>
+              <a href="/configurator" className={buttonSecondary}>Build your brief →</a>
             </div>
             <p className="mt-6 text-sm text-[#6B604D]">Founder-led · First-class robotics engineering · Practical delivery</p>
           </div>
@@ -234,7 +235,7 @@ export default function FirstLightPage() {
             ))}
           </div>
           <div className="mt-8 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
-            <p className="max-w-xl text-sm leading-6 text-[#6B604D]">Not sure which fits? Choose an introductory appointment or send a short brief below.</p>
+            <p className="max-w-xl text-sm leading-6 text-[#6B604D]">Not sure which fits? <a href="/configurator" className="font-semibold text-[#BA7517] underline-offset-4 hover:underline">Build your brief</a> to see what applies to you, or choose an introductory appointment.</p>
             <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer" className={buttonPrimary}>Choose a time ↗</a>
           </div>
         </div>
@@ -249,7 +250,7 @@ export default function FirstLightPage() {
               Tell us what is taking up your time. We will review the problem and discuss whether an audit, a build or monthly support makes sense.
             </p>
             <p className="mt-5 text-sm leading-6 text-white/60">
-              Choose an available appointment time directly, or use the form to explain your problem first.
+              Choose an available appointment time directly, or build your brief first so we arrive at the call already understanding the problem.
             </p>
             <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer" className="mt-7 inline-flex rounded-xl bg-[#D4AF37] px-6 py-3.5 font-semibold text-[#18140D] transition hover:bg-white">Choose a time on Calendly ↗</a>
             <p className="mt-5 text-sm text-white/70">
@@ -257,29 +258,17 @@ export default function FirstLightPage() {
               <a href="mailto:hello@firstlightai.co.uk" className="font-semibold text-[#D4AF37] underline-offset-4 hover:underline">hello@firstlightai.co.uk</a>
             </p>
           </div>
-          <form action="https://formspree.io/f/xgobqnbn" method="POST" className="grid gap-4">
-            <div>
-              <label htmlFor="lead-name" className="mb-1 block text-sm font-medium">Name *</label>
-              <input id="lead-name" name="name" autoComplete="name" required className="w-full rounded-xl border border-white/20 bg-white px-4 py-3 text-[#18140D] outline-none focus:border-[#D4AF37]" placeholder="Your name" />
-            </div>
-            <div>
-              <label htmlFor="lead-email" className="mb-1 block text-sm font-medium">Email *</label>
-              <input id="lead-email" name="email" type="email" autoComplete="email" required className="w-full rounded-xl border border-white/20 bg-white px-4 py-3 text-[#18140D] outline-none focus:border-[#D4AF37]" placeholder="you@company.co.uk" />
-            </div>
-            <div>
-              <label htmlFor="lead-company" className="mb-1 block text-sm font-medium">Company <span className="font-normal text-white/60">(optional)</span></label>
-              <input id="lead-company" name="company" autoComplete="organization" className="w-full rounded-xl border border-white/20 bg-white px-4 py-3 text-[#18140D] outline-none focus:border-[#D4AF37]" placeholder="Company or organisation" />
-            </div>
-            <div>
-              <label htmlFor="lead-problem" className="mb-1 block text-sm font-medium">What would you like help with? *</label>
-              <textarea id="lead-problem" name="workflow_problem" required rows={3} className="w-full rounded-xl border border-white/20 bg-white px-4 py-3 text-[#18140D] outline-none focus:border-[#D4AF37]" placeholder="A sentence or two is enough to get started." />
-            </div>
-            <input type="hidden" name="_subject" value="New FirstLight website enquiry" />
-            <button type="submit" className="rounded-xl bg-[#D4AF37] px-6 py-3.5 font-semibold text-[#18140D] transition hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
-              Send my enquiry
-            </button>
-            <p className="text-xs text-white/60">We use your details to reply. Read our <a href="/privacy" className="font-semibold text-[#D4AF37] underline">privacy policy</a>. Prefer to meet? <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer" className="font-semibold text-[#D4AF37] underline">Choose a time</a>.</p>
-          </form>
+          <div className="flex flex-col justify-center rounded-2xl border border-white/15 bg-white/5 p-6 sm:p-8">
+            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#D4AF37]">Build your brief</p>
+            <h3 className="mt-3 text-2xl font-semibold tracking-tight">Map out your project in five quick steps.</h3>
+            <p className="mt-4 leading-7 text-white/75">
+              Pick what you want to improve, where the work happens today and which systems are involved. You will see how it fits together and what it costs, then send the brief straight to us.
+            </p>
+            <a href="/configurator" className="mt-7 inline-flex justify-center rounded-xl bg-[#D4AF37] px-6 py-3.5 text-center font-semibold text-[#18140D] transition hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
+              Build your brief →
+            </a>
+            <p className="mt-4 text-xs text-white/60">Takes about two minutes. We use your details to reply. Read our <a href="/privacy" className="font-semibold text-[#D4AF37] underline">privacy policy</a>.</p>
+          </div>
         </div>
       </section>
 
