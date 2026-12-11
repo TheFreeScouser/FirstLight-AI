@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-workspace-exists"
+description = "Enables the workspace_exists command without any pre-configured scope."
+commands.allow = ["workspace_exists"]
+
+[[permission]]
+identifier = "deny-workspace-exists"
+description = "Denies the workspace_exists command without any pre-configured scope."
+commands.deny = ["workspace_exists"]

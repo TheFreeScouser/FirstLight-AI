@@ -1,0 +1,97 @@
+@import "tailwindcss";
+
+/* Approved palette (DESIGN_SYSTEM.md) */
+@theme {
+  --font-sans: "Inter Variable", "Inter", "Segoe UI", system-ui, sans-serif;
+  --color-brand: #2563eb;
+  --color-brand-hover: #1d4ed8;
+  --color-ink: #111827;
+  --color-slate: #64748b;
+  --color-line: #e5e7eb;
+  --color-ok: #15803d;
+  --color-ok-bg: #ecfdf3;
+  --color-warn: #b45309;
+  --color-warn-bg: #fffbeb;
+  --color-bad: #b91c1c;
+  --color-bad-bg: #fef2f2;
+}
+
+:root {
+  /* Glass alpha values are set at runtime from the transparency setting. */
+  --shell-alpha: 0.62;
+  --sidebar-alpha: 0.5;
+  --panel-alpha: 0.86;
+  --blur: 28px;
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-feature-settings: "cv11", "ss01";
+  -webkit-font-smoothing: antialiased;
+}
+
+html, body, #root { height: 100%; margin: 0; }
+
+/* Desktop with a native backdrop: the window itself is transparent and Windows paints Mica/Acrylic. */
+html[data-backdrop="native"] body { background: transparent; }
+
+/* Browser preview: a stand-in wallpaper so the frosted finish can be judged. Clearly preview-only. */
+html[data-backdrop="simulated"] body {
+  background:
+    radial-gradient(1200px 700px at 15% 10%, #c7d7fe 0%, transparent 60%),
+    radial-gradient(900px 600px at 85% 20%, #fde68a 0%, transparent 55%),
+    radial-gradient(1000px 800px at 60% 100%, #a7f3d0 0%, transparent 60%),
+    #e8edf5;
+  background-attachment: fixed;
+}
+
+html[data-backdrop="opaque"] body { background: #f3f4f6; }
+
+.glass-shell {
+  background: rgb(255 255 255 / var(--shell-alpha));
+  backdrop-filter: blur(var(--blur)) saturate(1.2);
+}
+.glass-sidebar {
+  background: rgb(248 250 252 / var(--sidebar-alpha));
+  backdrop-filter: blur(var(--blur)) saturate(1.2);
+}
+/* Tables and dense data stay more opaque for legibility. */
+.glass-panel {
+  background: rgb(255 255 255 / var(--panel-alpha));
+}
+
+html[data-transparency="opaque"] {
+  --shell-alpha: 1;
+  --sidebar-alpha: 1;
+  --panel-alpha: 1;
+}
+html[data-transparency="opaque"] .glass-shell,
+html[data-transparency="opaque"] .glass-sidebar { backdrop-filter: none; }
+html[data-transparency="opaque"] .glass-sidebar { background: #f8fafc; }
+
+html[data-transparency="reduced"] {
+  --shell-alpha: 0.92;
+  --sidebar-alpha: 0.9;
+  --panel-alpha: 0.98;
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  :root { --shell-alpha: 0.95 !important; --sidebar-alpha: 0.93 !important; --panel-alpha: 1 !important; }
+}
+@media (forced-colors: active) {
+  .glass-shell, .glass-sidebar, .glass-panel { background: Canvas !important; backdrop-filter: none !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}
+
+.tnum { font-variant-numeric: tabular-nums; }
+
+/* Visible focus for keyboard users everywhere. */
+:focus-visible {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+dialog::backdrop { background: rgb(15 23 42 / 0.35); }
+
+.scroll-thin { scrollbar-width: thin; }

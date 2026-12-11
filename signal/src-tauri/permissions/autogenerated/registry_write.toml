@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-registry-write"
+description = "Enables the registry_write command without any pre-configured scope."
+commands.allow = ["registry_write"]
+
+[[permission]]
+identifier = "deny-registry-write"
+description = "Denies the registry_write command without any pre-configured scope."
+commands.deny = ["registry_write"]
